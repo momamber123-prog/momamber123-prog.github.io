@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIUM · 피움 쇼츠 추천 링크 모음</title>
+  <style>
+    :root {
+      --bg: #141210;
+      --card: #1f1c19;
+      --card-hover: #292521;
+      --border: rgba(244, 198, 92, 0.24);
+      --accent: #f4c65c;
+      --text: #f8f4ec;
+      --muted: #b8b0a4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #241e18 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 36px 16px 56px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 460px;
+    }
+    .lang-bar { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+    .lang-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+    }
+    .profile {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      border: 2px solid var(--accent);
+      object-fit: cover;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .profile h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .profile p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .search-box {
+      margin-bottom: 18px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input::placeholder { color: #8c8479; }
+    .search-box input:focus { border-color: var(--accent); }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .item:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .badge {
+      flex-shrink: 0;
+      min-width: 56px;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #161412;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .info { flex: 1; min-width: 0; }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+    .desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .arrow {
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 12px;
+      color: #7c746a;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="lang-bar"><a class="lang-btn" href="en.html">English</a></div>
+    <header class="profile">
+      <img class="logo" src="pium_official_logo.png" alt="PIUM 로고" />
+      <h1>PIUM · 피움 쇼츠 링크 모음</h1>
+      <p>영상 속 번호를 검색하거나 바로 눌러 이동하세요<br />@pium215_sh</p>
+    </header>
+
+    <div class="search-box">
+      <input id="q" type="search" placeholder="번호나 상품명 검색 (예: 01번, 컬러링북, 한글)" />
+    </div>
+
+    <section class="list" id="linkList">
+      <a class="item" href="https://marpple.shop/kr/piumstudio" target="_blank" rel="noopener">
+        <span class="badge">01번</span>
+        <div class="info">
+          <div class="title">피움 실물 굿즈 12종 (마플샵)</div>
+          <div class="desc">티셔츠 · 맨투맨 · 후드 · 에코백 · 머그컵 · 조각스티커</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://pium4.gumroad.com/l/kids-drawings-66-coloring-bundle-3-volumes" target="_blank" rel="noopener">
+        <span class="badge">02번</span>
+        <div class="info">
+          <div class="title">아이들 그림 66종 컬러링북 3권 합본 (66p)</div>
+          <div class="desc">Gumroad · Etsy 동시 판매 ($12.99) · 즉시 PDF 다운로드</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://pium4.gumroad.com/l/pium-characters-coloring-bundle-5-books" target="_blank" rel="noopener">
+        <span class="badge">03번</span>
+        <div class="info">
+          <div class="title">피움 캐릭터 컬러링북 5권 풀세트 (92p)</div>
+          <div class="desc">Gumroad · Etsy 동시 판매 ($19.99) · 고해상도 ZIP 6개</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://www.etsy.com/listing/4643904275" target="_blank" rel="noopener">
+        <span class="badge">04번</span>
+        <div class="info">
+          <div class="title">Learn Hangul 한글 따라쓰기 워크북 (영문)</div>
+          <div class="desc">Etsy · Gumroad ($4.99) · 자음·모음 획순 &amp; 필기 연습</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://ctee.kr/place/momamber" target="_blank" rel="noopener">
+        <span class="badge">05번</span>
+        <div class="info">
+          <div class="title">크티 실무 2종 · 학원 정산 엑셀 &amp; AI 블로그 프롬프트</div>
+          <div class="desc">크티(Ctee) 각 2,900원 · 바로 다운받아 쓰는 실무 템플릿</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://pium4.gumroad.com/l/jwptbn" target="_blank" rel="noopener">
+        <span class="badge">06번</span>
+        <div class="info">
+          <div class="title">영문 컬러링북 Vol.4 ~ Vol.8 신작 5권</div>
+          <div class="desc">Gumroad 공식 판매 · 권당 $4.99 · 즉시 PDF 다운로드</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://pium4.gumroad.com/l/winking-curly-boy-24-sticker-pack" target="_blank" rel="noopener">
+        <span class="badge">07번</span>
+        <div class="info">
+          <div class="title">윙크 곱슬머리 소년 24종 스티커팩</div>
+          <div class="desc">Gumroad ($4.99) · 투명 배경 PNG 24종 풀세트</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://pium4.gumroad.com/l/kids-drawings-66-clipart-sticker-bundle" target="_blank" rel="noopener">
+        <span class="badge">08번</span>
+        <div class="info">
+          <div class="title">아이들 손그림 66종 클립아트 &amp; 스티커 번들</div>
+          <div class="desc">Gumroad · Etsy ($4.99) · 투명 PNG 66개</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://pium4.gumroad.com" target="_blank" rel="noopener">
+        <span class="badge">09번</span>
+        <div class="info">
+          <div class="title">유머 캐릭터 스티커 4종 (녹은 아저씨·바나나·조개·아저씨 3종)</div>
+          <div class="desc">Gumroad ($2.99~) · 마플샵 디지털 동시 공개</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://www.redbubble.com" target="_blank" rel="noopener">
+        <span class="badge">10번</span>
+        <div class="info">
+          <div class="title">Redbubble 피움 글로벌 굿즈 11종</div>
+          <div class="desc">폰케이스 · 에코백 · 머그 · 티셔츠 · 스티커 해외 직배송</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://marpple.shop/kr/momamber" target="_blank" rel="noopener">
+        <span class="badge">11번</span>
+        <div class="info">
+          <div class="title">마플샵 디지털 에셋 공개 8종</div>
+          <div class="desc">정령의 선물 · 학생 9종 · 컬러링북 · 유머짤 즉시 다운로드</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://www.teepublic.com" target="_blank" rel="noopener">
+        <span class="badge">12번</span>
+        <div class="info">
+          <div class="title">TeePublic 피움 그래픽 굿즈 9종</div>
+          <div class="desc">일러스트 티셔츠 · 후드 · 스티커 글로벌 직배송</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="item" href="https://stock.adobe.com" target="_blank" rel="noopener">
+        <span class="badge">13번</span>
+        <div class="info">
+          <div class="title">Adobe Stock 상업용 스톡 일러스트 5종</div>
+          <div class="desc">기여자 213816069 · 웹·유튜브·인쇄용 공식 라이선스</div>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </section>
+
+    <footer class="footer">© 2026 PIUM Studio · All Rights Reserved</footer>
+  </main>
+
+  <script>
+    const q = document.getElementById("q");
+    const items = Array.from(document.querySelectorAll("#linkList .item"));
+    q.addEventListener("input", () => {
+      const kw = q.value.trim().toLowerCase();
+      items.forEach((el) => {
+        el.style.display = el.textContent.toLowerCase().includes(kw) ? "flex" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
