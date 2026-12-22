@@ -128,6 +128,45 @@
       font-size: 18px;
       font-weight: 700;
     }
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 34px 20px;
+      border-radius: 18px;
+      border: 1px dashed var(--border);
+      background: var(--card);
+      text-align: center;
+    }
+    .empty-state[hidden] { display: none; }
+    .empty-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .empty-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .reset-btn {
+      margin-top: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: rgba(244, 198, 92, 0.1);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .reset-btn:hover {
+      background: var(--accent);
+      color: #161412;
+    }
     .footer {
       text-align: center;
       margin-top: 30px;
@@ -146,7 +185,7 @@
     </header>
 
     <div class="search-box">
-      <input id="q" type="search" placeholder="번호나 상품명 검색 (예: 01번, 컬러링북, 한글)" />
+      <input id="q" type="search" placeholder="번호나 상품명 검색 (예: 02번, 17번, 컬러링북)" />
     </div>
 
     <section class="list" id="linkList">
@@ -457,17 +496,37 @@
       </a>
     </section>
 
+    <div class="empty-state" id="emptyState" hidden>
+      <p class="empty-title">해당 번호의 상품은 현재 준비 중이에요</p>
+      <p class="empty-desc">다른 번호나 상품명으로 다시 검색해 보세요.</p>
+      <button type="button" class="reset-btn" id="resetSearch">허브 전체 보기</button>
+    </div>
+
     <footer class="footer">© 2026 PIUM Studio · All Rights Reserved</footer>
   </main>
 
   <script>
     const q = document.getElementById("q");
     const items = Array.from(document.querySelectorAll("#linkList .item"));
-    q.addEventListener("input", () => {
+    const emptyState = document.getElementById("emptyState");
+    const resetSearch = document.getElementById("resetSearch");
+
+    function filterItems() {
       const kw = q.value.trim().toLowerCase();
+      let visible = 0;
       items.forEach((el) => {
-        el.style.display = el.textContent.toLowerCase().includes(kw) ? "flex" : "none";
+        const show = el.textContent.toLowerCase().includes(kw);
+        el.style.display = show ? "flex" : "none";
+        if (show) visible++;
       });
+      emptyState.hidden = visible !== 0;
+    }
+
+    q.addEventListener("input", filterItems);
+    resetSearch.addEventListener("click", () => {
+      q.value = "";
+      filterItems();
+      q.focus();
     });
   </script>
 </body>
