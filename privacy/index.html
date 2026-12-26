@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Privacy Policy for Pium Studio Chrome Extensions (L3-00, L3-01). No personal data collection, local storage only, no sale or third-party sharing." />
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)" />
+  <title>Privacy Policy — Pium Studio Chrome Extensions</title>
+  <style>
+    :root {
+      --bg: #faf7f1;
+      --bg-glow: #f1e7d3;
+      --card: #ffffff;
+      --border: rgba(120, 88, 20, 0.18);
+      --accent: #a9781c;
+      --accent-soft: rgba(169, 120, 28, 0.12);
+      --text: #1f1b16;
+      --muted: #6b6257;
+      --rule: rgba(120, 88, 20, 0.16);
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --bg-glow: #241e18;
+        --card: #1f1c19;
+        --border: rgba(244, 198, 92, 0.24);
+        --accent: #f4c65c;
+        --accent-soft: rgba(244, 198, 92, 0.14);
+        --text: #f8f4ec;
+        --muted: #b8b0a4;
+        --rule: rgba(244, 198, 92, 0.18);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg) 60%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+      display: flex;
+      justify-content: center;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 760px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      .card { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); }
+    }
+    header.doc-head {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 4.2vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .meta strong { color: var(--text); font-weight: 700; }
+    .lead {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+    section { margin-bottom: 26px; }
+    section:last-of-type { margin-bottom: 0; }
+    h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    h2 .num {
+      flex: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 9px;
+      line-height: 1.6;
+    }
+    p { font-size: 0.98rem; }
+    p + p { margin-top: 10px; }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover { opacity: 0.8; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.9em;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: var(--text);
+    }
+    .contact-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+    }
+    .ko {
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+    }
+    .ko h2.ko-title {
+      font-size: 1.12rem;
+      margin-bottom: 16px;
+    }
+    .ko dl { display: grid; gap: 12px; }
+    .ko .row {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 4px 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .ko .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ko dt {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.6;
+    }
+    .ko dd { font-size: 0.96rem; }
+    footer.doc-foot {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+    @media (max-width: 520px) {
+      body { padding: 18px 12px 44px; }
+      .card { padding: 26px 20px 24px; border-radius: 16px; }
+      .ko .row { grid-template-columns: 1fr; gap: 2px; }
+      .meta { flex-direction: column; gap: 2px; }
+    }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; background: #fff; }
+      a { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <article class="card">
+      <header class="doc-head">
+        <div class="brand" aria-label="Pium Studio">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>Pium Studio</span>
+        </div>
+        <h1>Privacy Policy — Pium Studio Chrome Extensions</h1>
+        <div class="meta">
+          <span><strong>Effective / Last Updated:</strong> December 26, 2026</span>
+          <span><strong>Applies to:</strong> Pium Studio Chrome Extensions (<code>L3-00</code>, <code>L3-01</code>)</span>
+        </div>
+      </header>
+
+      <p class="lead">
+        This Privacy Policy explains how Pium Studio ("we", "us", "our") handles information
+        in connection with our Chrome extensions. It applies to all Chrome extensions published
+        by Pium Studio, including <code>L3-00</code>, <code>L3-01</code>, and any future
+        extensions we publish.
+      </p>
+
+      <section id="collection">
+        <h2><span class="num">01</span>Zero Personal Data Collection</h2>
+        <p>
+          We do not collect, transmit, store, or process personally identifiable information
+          (PII) on external servers. Our extensions do not gather your name, email address,
+          contact details, precise location, health information, financial information,
+          authentication credentials, personal communications, or web browsing history, and
+          nothing is sent to us or to any third party.
+        </p>
+      </section>
+
+      <section id="storage">
+        <h2><span class="num">02</span>Local Storage Only</h2>
+        <p>
+          When an extension needs to save preferences or state, it uses only the browser's
+          local storage (<code>chrome.storage</code>) on the user's device. This data stays
+          on your device, is not uploaded to any server, and is removed when you clear the
+          extension's data or uninstall the extension.
+        </p>
+      </section>
+
+      <section id="sharing">
+        <h2><span class="num">03</span>No Sale or Third-Party Sharing</h2>
+        <p>
+          We do not sell, rent, trade, or share user data with third parties, advertisers,
+          or data brokers. We do not use user data for advertising, profiling, creditworthiness,
+          or any purpose unrelated to the extension's single purpose, and we do not allow
+          humans to read user data.
+        </p>
+      </section>
+
+      <section id="updates">
+        <h2><span class="num">04</span>Policy Updates</h2>
+        <p>
+          Any future updates to this policy will be reflected on this page with an updated
+          effective date. We encourage you to review this page periodically.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2><span class="num">05</span>Contact</h2>
+        <p class="contact-box">
+          If you have any questions about this Privacy Policy or our Chrome extensions,
+          please contact us at <a href="mailto:pium215@naver.com">pium215@naver.com</a>.
+        </p>
+      </section>
+
+      <section class="ko" lang="ko" id="summary-ko">
+        <h2 class="ko-title">개인정보처리방침 요약 (국문)</h2>
+        <dl>
+          <div class="row">
+            <dt>적용 대상</dt>
+            <dd>Pium Studio(피움) Chrome 확장 프로그램(<code>L3-00</code>, <code>L3-01</code> 등)</dd>
+          </div>
+          <div class="row">
+            <dt>개인정보 미수집</dt>
+            <dd>외부 서버로 개인정보를 수집·전송·저장하지 않습니다.</dd>
+          </div>
+          <div class="row">
+            <dt>로컬 저장소 한정</dt>
+            <dd>설정 저장이 필요한 경우 사용자 기기 내 브라우저 로컬 저장소(<code>chrome.storage</code>)만 사용합니다.</dd>
+          </div>
+          <div class="row">
+            <dt>제3자 판매·공유 없음</dt>
+            <dd>광고주·브로커 등 제3자에게 데이터를 판매하거나 공유하지 않습니다.</dd>
+          </div>
+          <div class="row">
+            <dt>변경·문의</dt>
+            <dd>정책 변경 시 본 페이지에 반영하며, 문의는 <a href="mailto:pium215@naver.com">pium215@naver.com</a>으로 연락해 주세요.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <footer class="doc-foot">
+        <span>© 2026 Pium Studio. All rights reserved.</span>
+        <span>Effective Date: December 26, 2026</span>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
