@@ -211,25 +211,20 @@
       font-size: 12px;
       color: #7c746a;
     }
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
   </style>
   <script>
-    /* Language auto-detection (first visit only · never redirects in a loop) */
+    /* Korean-first hub: default URL and ?lang=ko always stay Korean.
+       Only an explicit ?lang=en switches to the English page (no browser-language or saved-preference redirect). */
     (function () {
       var params = new URLSearchParams(window.location.search);
       var q = (params.get("lang") || "").toLowerCase();
-      var saved = null;
-      try { saved = localStorage.getItem("pium_lang"); } catch (e) {}
       function save(v) { try { localStorage.setItem("pium_lang", v); } catch (e) {} }
-      if (q === "ko") { save("ko"); return; }
       if (q === "en") { save("en"); window.location.replace("en.html"); return; }
-      if (saved === "ko") return;
-      /* Loop guard: came back from en.html → stay on Korean, never bounce again */
-      if (document.referrer && document.referrer.indexOf("en.html") !== -1) { save("ko"); return; }
-      /* Search crawlers / link previews always get the Korean root page */
-      if (/bot|crawler|spider|slurp|facebookexternalhit|whatsapp|telegram|discord|slack|preview/i.test(navigator.userAgent || "")) return;
-      if (saved === "en") { window.location.replace("en.html"); return; }
-      var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-      if (lang.toLowerCase().indexOf("ko") !== 0) { window.location.replace("en.html"); }
+      save("ko");
     })();
   </script>
 </head>
@@ -477,7 +472,7 @@
       <button type="button" class="reset-btn" id="resetSearch">허브 전체 보기</button>
     </div>
 
-    <footer class="footer">© 2026 PIUM Studio · All Rights Reserved</footer>
+    <footer class="footer">© 2026 PIUM Studio · All Rights Reserved<br />문의 · <a href="mailto:pium215@naver.com">pium215@naver.com</a></footer>
   </main>
 
   <script>
